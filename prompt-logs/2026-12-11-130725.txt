@@ -1,0 +1,1 @@
+Use d96e473 classroom storefront (Jugaadu Backbenchers, Creative Middle Row, Topper Front Row) on main as a new commit. Keep the updated product list only: Flavoured Makhana, Pink Salt / Peri Peri / Mint, PET jars 30g ₹80, 60g ₹160, 90g ₹240. Drop raw makhana and moringa.
