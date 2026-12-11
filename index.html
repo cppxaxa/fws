@@ -1064,6 +1064,30 @@
       isolation: isolate;
     }
     .product-stage-photo { min-height: 430px; }
+    .product-gallery-nav {
+      position: absolute;
+      z-index: 6;
+      top: 50%;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--ink);
+      line-height: 0;
+      transform: translateY(-50%);
+    }
+    .product-gallery-nav svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+    .product-gallery-nav.prev { left: 12px; }
+    .product-gallery-nav.next { right: 12px; }
     .product-sticker {
       position: absolute;
       z-index: 5;
@@ -1816,7 +1840,13 @@
           <button class="back-link" id="backToCollectionButton" type="button">← Back to all products</button>
           <div class="product-layout">
             <div class="product-stage reveal" id="productStage">
+              <button class="product-gallery-nav prev" id="productPhotoPrev" type="button" aria-label="Previous product photo">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.2 2.4 4.6 8l5.6 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
               <img class="product-stage-photo" id="productPhoto" alt="">
+              <button class="product-gallery-nav next" id="productPhotoNext" type="button" aria-label="Next product photo">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.8 2.4 11.4 8l-5.6 5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
               <span class="product-sticker" id="productSticker"></span>
             </div>
             <div class="product-information reveal">
@@ -1919,7 +1949,11 @@
         tag: 'Olive oil roasted · PET jar',
         intro: 'Roasted in olive oil at a carefully controlled temperature for a crisp, savoury bite designed to wake up your taste buds.',
         sticker: 'Three flavours. One crisp obsession.',
-        photo: 'images/flavoured-makhana.jpg',
+        photo: 'images/peri-peri-makhana.jpeg',
+        photos: [
+          { src: 'images/peri-peri-makhana.jpeg', alt: 'Peri peri flavoured makhana jar' },
+          { src: 'images/flavoured-makhana.jpg', alt: 'Peri peri, pink salt, and mint makhana jars' }
+        ],
         stageColor: '#ffe4cf',
         facts: ['Roasted in olive oil for a crisp finish', 'Available in Peri Peri, Himalayan Pink Salt, and Mint', 'Packed in a convenient PET jar'],
         variants: [{ label: '30g', price: 80 }, { label: '60g', price: 160 }, { label: '90g', price: 240 }],
@@ -1945,6 +1979,7 @@
     let currentProductId = null;
     let selectedVariantIndex = 0;
     let selectedFlavour = '';
+    let selectedPhotoIndex = 0;
     let observer;
     let toastTimer;
     let lastFocusedElement;
@@ -2108,9 +2143,8 @@
       themeMeta.setAttribute('content', product.stageColor);
 
       document.getElementById('productStage').style.setProperty('--product-bg', product.stageColor);
-      const photo = document.getElementById('productPhoto');
-      photo.src = product.photo;
-      photo.alt = product.name;
+      selectedPhotoIndex = 0;
+      showProductPhoto();
       document.getElementById('productSticker').textContent = product.sticker;
       document.getElementById('productTag').textContent = product.tag;
       document.getElementById('productTitle').textContent = product.name;
@@ -2159,6 +2193,30 @@
       updateSelectedPrice();
       observeReveals();
       requestAnimationFrame(() => document.getElementById('productTitle').focus({ preventScroll: true }));
+    }
+
+    function productPhotos(product) {
+      if (Array.isArray(product.photos) && product.photos.length) return product.photos;
+      return [{ src: product.photo, alt: product.name }];
+    }
+
+    function showProductPhoto() {
+      const product = products[currentProductId];
+      if (!product) return;
+      const photos = productPhotos(product);
+      selectedPhotoIndex = ((selectedPhotoIndex % photos.length) + photos.length) % photos.length;
+      const current = photos[selectedPhotoIndex];
+      const photo = document.getElementById('productPhoto');
+      photo.src = current.src;
+      photo.alt = current.alt || product.name;
+      const many = photos.length > 1;
+      document.getElementById('productPhotoPrev').hidden = !many;
+      document.getElementById('productPhotoNext').hidden = !many;
+    }
+
+    function stepProductPhoto(delta) {
+      selectedPhotoIndex += delta;
+      showProductPhoto();
     }
 
     function updateSelectedPrice() {
@@ -2401,6 +2459,8 @@
       selectedFlavour = button.dataset.flavour;
       updateSelectedPrice();
     });
+    document.getElementById('productPhotoPrev').addEventListener('click', () => stepProductPhoto(-1));
+    document.getElementById('productPhotoNext').addEventListener('click', () => stepProductPhoto(1));
     document.getElementById('addToOrderButton').addEventListener('click', addCurrentProduct);
     document.getElementById('bagButton').addEventListener('click', openCart);
     document.getElementById('closeCartButton').addEventListener('click', closeCart);

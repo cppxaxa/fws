@@ -1,0 +1,1 @@
+Add a second product photo for flavoured makhana. First image peri-peri-makhana.jpeg, second the existing three-jar image. Left and right buttons on the product image. Center the arrows in the circular buttons. Do not use gh CLI.
