@@ -2,811 +2,511 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f3e8">
-  <meta name="description" content="FarmWagon: flavoured makhana from the wetlands of Bihar. Jagat Food and Beverages, Patna.">
-  <meta name="format-detection" content="telephone=no">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="FarmWagon">
-  <meta property="og:description" content="Farm-grown makhana from Bihar. Olive-oil roasted jars in Himalayan Pink Salt, Peri Peri, and Mint.">
-  <title>FarmWagon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23203b2e'/%3E%3Cpath d='M16 26V13M16 20C6 21 5 13 6 9c8 0 12 5 10 11Zm0-7C15 5 21 3 27 4c0 8-4 11-11 9Z' fill='none' stroke='%23dafa78' stroke-width='2'/%3E%3C/svg%3E">
+  <meta name="description" content="Farmwagon flavoured makhana in PET jars. Himalayan Pink Salt, Peri Peri, and Mint. Pick your classroom seat and find your snack personality.">
+  <title>Farmwagon — Pick your seat. Find your crunch.</title>
   <style>
-    :root {
-      --ink: #173c2c;
-      --paper: #f7f3e8;
-      --surface: #fffdf8;
-      --muted: #627268;
-      --line: #d7ddcf;
-      --accent: #d9f56f;
-      --saffron: #ffb703;
-    }
+    :root { --ink: #203b2e; --paper: #f5f2e9; --muted: #657369; --line: #d7dbcf; --accent: #dafa78; }
     * { box-sizing: border-box; }
-    html {
-      max-width: 100%;
-      overflow-x: clip;
-      scroll-behavior: smooth;
-    }
-    body {
-      margin: 0;
-      max-width: 100%;
-      overflow-x: clip;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    img { display: block; max-width: 100%; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 {
-      font-family: "Trebuchet MS", ui-sans-serif, sans-serif;
-      text-wrap: balance;
-    }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    button, a { touch-action: manipulation; }
+    button { cursor: pointer; }
     a { color: inherit; }
-    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid #b65b24; outline-offset: 6px; }
     [hidden] { display: none !important; }
-    .shell {
-      width: min(100%, 1120px);
-      margin: 0 auto;
-      padding-left: max(20px, env(safe-area-inset-left, 0px));
-      padding-right: max(20px, env(safe-area-inset-right, 0px));
+    .svg-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .shell { max-width: 1440px; margin: auto; padding: 0 6%; }
+    header { height: 100px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); gap: 20px; }
+    .brand { display: inline-flex; gap: 9px; align-items: center; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 25px; font-weight: 700; letter-spacing: -1.2px; }
+    .brand svg { width: 29px; height: 34px; }
+    .brand-dot { color: #7d9a38; }
+    .header-note { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+    .header-note::before { content: ''; display: inline-block; height: 6px; width: 6px; margin-right: 9px; background: #708849; border-radius: 50%; vertical-align: middle; }
+    .edition { font-size: 10px; letter-spacing: 1.4px; border: 1px solid var(--line); padding: 9px 13px; border-radius: 30px; }
+    .landing-hero { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; min-height: 475px; align-items: center; gap: 25px; }
+    .eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; display: flex; align-items: center; gap: 9px; margin: 0 0 23px; }
+    .eyebrow::before { content: ''; width: 23px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    h1 { font-size: clamp(48px, 5.2vw, 75px); letter-spacing: -4px; line-height: 1.06; margin-bottom: 23px; font-weight: 500; }
+    .hero-copy h1 span { position: relative; display: inline-block; }
+    .hero-copy h1 span::after { content: ''; position: absolute; left: 0; right: 0; height: 11px; background: #d6e5ae; bottom: 1px; z-index: -1; transform: rotate(-1deg); }
+    .hero-copy { position: relative; z-index: 1; padding: 48px 0; }
+    .intro { font-size: 14px; color: var(--muted); line-height: 1.8; max-width: 350px; margin-bottom: 23px; }
+    .tiny-note { display: flex; align-items: center; gap: 9px; color: #75806e; font-size: 10px; }
+    .tiny-note svg { width: 19px; height: 19px; }
+    .product-stage { min-height: 410px; position: relative; display: grid; place-items: center; isolation: isolate; }
+    .halo { position: absolute; width: 345px; height: 345px; border-radius: 50%; background: #e6e9d8; z-index: -2; }
+    .halo::after { content: ''; position: absolute; inset: -23px; border: 1px dashed #cbd2b9; border-radius: 50%; }
+    .can { width: 235px; height: 315px; filter: drop-shadow(15px 25px 13px #344c2826); transform: rotate(-10deg); }
+    .landing-can { animation: can-enter 1s cubic-bezier(.2,.8,.2,1) both, bob 6s ease-in-out 1s infinite; }
+    .stage-label { position: absolute; right: -5px; top: 76px; font-size: 11px; line-height: 1.5; transform: rotate(7deg); }
+    .stage-label span { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 23px; margin-top: 4px; }
+    .little-star { position: absolute; font-size: 42px; left: 37px; top: 63px; font-weight: 400; }
+    .floating-puff { position: absolute; width: 44px; height: 44px; filter: drop-shadow(2px 6px 4px #766f3820); }
+    .puff-one { left: 43px; bottom: 85px; transform: rotate(25deg); }
+    .puff-two { right: 30px; bottom: 68px; width: 62px; height: 62px; transform: rotate(-12deg); }
+    .puff-three { right: 75px; top: 33px; width: 30px; height: 30px; }
+    .stage-caption { position: absolute; bottom: 7px; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #7e876e; }
+    .selection { padding: 12px 0 40px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 19px; gap: 15px; }
+    .section-heading h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin: 0; font-family: 'DM Sans', sans-serif; }
+    .section-heading p { font-size: 11px; color: var(--muted); margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .seat-card { position: relative; border: 1px solid #d5dacb; border-radius: 9px; padding: 22px 24px 18px; text-align: left; color: var(--ink); transition: transform .25s, box-shadow .25s; overflow: hidden; }
+    .seat-card:hover { transform: translateY(-6px); box-shadow: 0 12px 25px #263e2910; }
+    .back-card { background: #e7ecd9; }
+    .middle-card { background: #f0e5d7; }
+    .front-card { background: #e3e9e9; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .seat-number { font-size: 9px; letter-spacing: 1.8px; opacity: .65; }
+    .pill { font-size: 8px; padding: 5px 8px; border: 1px solid #203b2e33; border-radius: 20px; letter-spacing: .8px; text-transform: uppercase; }
+    .seat-art { height: 96px; display: flex; align-items: center; }
+    .seat-art svg { width: 100px; height: 80px; overflow: visible; }
+    .art-aside { margin-left: auto; color: #61704e; font-size: 12px; font-style: italic; transform: rotate(-8deg); }
+    .middle-card .art-aside { color: #99724b; }
+    .front-card .art-aside { color: #617a86; transform: none; font-style: normal; font-size: 9px; letter-spacing: 1px; }
+    .seat-card h3 { font-size: 24px; font-weight: 500; letter-spacing: -.8px; margin: 0 0 9px; }
+    .seat-card p { color: #64705e; font-size: 11px; line-height: 1.8; margin-bottom: 20px; max-width: 230px; }
+    .card-bottom { border-top: 1px solid #203b2e20; padding-top: 13px; display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 600; }
+    .arrow { font-size: 19px; line-height: 1; transition: transform .25s; }
+    .seat-card:hover .arrow { transform: translateX(4px); }
+    .auto-note { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 23px 0 0; color: #7b8273; font-size: 10px; }
+    .auto-note svg { width: 13px; height: 13px; }
+    .goods { padding: 8px 0 48px; }
+    .goods-card { border: 1px solid #d5dacb; border-radius: 9px; background: #fffdf6; padding: 28px 30px; }
+    .goods-card h3 { font-size: 28px; font-weight: 500; letter-spacing: -.8px; margin: 0 0 8px; }
+    .goods-card .lede { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 52ch; margin-bottom: 18px; }
+    .goods-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-bottom: 14px; }
+    .goods-meta p { margin: 0; font-size: 13px; line-height: 1.6; }
+    .goods-meta strong { display: block; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 4px; }
+    .goods-note { margin: 0; color: #77816f; font-size: 11px; line-height: 1.6; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; border-top: 1px solid var(--line); min-height: 68px; font-size: 9px; color: #77816f; letter-spacing: .3px; }
+    .footer-center { color: #53664a; }
+    .footer-center span { color: #8d9d65; margin: 0 7px; }
+    .back-button { background: transparent; border: 1px solid var(--line); color: inherit; padding: 10px 17px; border-radius: 30px; font-size: 12px; }
+    .back-button:hover { background: #ffffff60; }
+    .experience { --detail-accent: #dafa78; overflow-x: clip; }
+    .experience[data-seat="back"] { background: #e5eecc; --detail-accent: #c6e949; }
+    .experience[data-seat="middle"] { background: #fff3e5; --detail-accent: #f6b49b; }
+    .experience[data-seat="front"] { background: #f4f6f8; --ink: #183b5b; --muted: #566a7b; --line: #d4dce4; --detail-accent: #dce8f3; }
+    body:has(.experience:not([hidden])) { background: var(--page-bg, #f5f2e9); }
+    .detail-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 35px; align-items: center; padding: 65px 0 70px; min-height: 590px; }
+    .detail-hero h1 { font-size: clamp(45px, 5.8vw, 80px); max-width: 650px; }
+    .detail-hero .intro { max-width: 450px; font-size: 16px; }
+    .detail-tag { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; background: var(--detail-accent); padding: 9px 13px; border-radius: 20px; margin-bottom: 24px; }
+    .detail-cta { display: inline-flex; align-items: center; gap: 28px; background: var(--ink); color: white; border-radius: 6px; padding: 15px 20px; font-size: 12px; text-decoration: none; }
+    .detail-stage { position: relative; display: grid; place-items: center; min-height: 390px; }
+    .detail-stage .halo { background: var(--detail-accent); opacity: .6; }
+    .detail-stage .can { width: 260px; height: 350px; }
+    .detail-sticker { position: absolute; bottom: 15px; right: 0; background: var(--detail-accent); border: 1px solid var(--ink); border-radius: 50%; width: 100px; height: 100px; display: grid; place-items: center; text-align: center; font-size: 13px; padding: 15px; transform: rotate(12deg); }
+    .ticker { padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; font-family: 'Space Grotesk', sans-serif; font-size: 13px; letter-spacing: 1px; }
+    .ticker-track { display: flex; justify-content: space-around; gap: 30px; min-width: max-content; }
+    .ticker-track span { padding: 0 15px; }
+    .detail-section { padding: 85px 0; }
+    .detail-section h2 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -1.8px; font-weight: 500; max-width: 600px; margin-bottom: 35px; }
+    .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .benefit { border-top: 1px solid var(--ink); padding-top: 20px; }
+    .benefit-number { font-size: 11px; color: var(--muted); display: block; margin-bottom: 30px; }
+    .benefit h3 { font-size: 23px; letter-spacing: -.7px; font-weight: 500; }
+    .benefit p { color: var(--muted); font-size: 14px; line-height: 1.8; max-width: 310px; }
+    .closing { background: var(--detail-accent); border-radius: 12px; padding: 45px; display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-bottom: 75px; }
+    .closing h2 { font-size: 32px; letter-spacing: -1px; margin-bottom: 12px; }
+    .closing p { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 550px; margin: 0; }
+    .closing .back-button { flex-shrink: 0; border-color: currentColor; }
+    .product-disclaimer { font-size: 10px; color: var(--muted); line-height: 1.7; margin: -45px 0 35px; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s, transform .65s; }
+    .reveal.visible { opacity: 1; transform: none; }
+    [data-seat="back"] .detail-hero h1 { font-weight: 700; transform: rotate(-2deg); }
+    [data-seat="back"] .detail-stage { animation: dramatic-entry .9s cubic-bezier(.2,.8,.2,1) both; }
+    [data-seat="back"] .detail-stage .can { animation: bob 3.5s ease-in-out infinite; }
+    [data-seat="back"] .ticker-track { animation: ticker 14s linear infinite alternate; }
+    [data-seat="back"] .reveal { transform: translateY(55px) rotate(3deg); transition-duration: .8s; }
+    [data-seat="back"] .reveal.visible { transform: none; }
+    [data-seat="middle"] .detail-stage { animation: can-enter .7s ease-out both; }
+    [data-seat="middle"] .benefit:nth-child(2) { border-color: #b76a50; }
+    [data-seat="middle"] .benefit:nth-child(3) { border-color: #8a71a0; }
+    [data-seat="front"] .detail-stage { animation: fade-in .5s ease-out both; }
+    [data-seat="front"] .can { transform: none; }
+    [data-seat="front"] .detail-sticker { border-radius: 6px; transform: none; height: auto; font-size: 11px; }
+    [data-seat="front"] h1 { letter-spacing: -2.5px; font-weight: 400; }
+    @keyframes can-enter { from { opacity: 0; transform: translateY(25px) rotate(-5deg); } to { opacity: 1; } }
+    @keyframes dramatic-entry { from { opacity: 0; transform: translateX(90px) rotate(18deg) scale(.7); } to { opacity: 1; transform: none; } }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-10deg); } 50% { transform: translateY(-12px) rotate(-7deg); } }
+    @keyframes ticker { to { transform: translateX(-100px); } }
+    @media (min-width: 1500px) { .landing-hero { min-height: 520px; } }
+    @media (max-width: 1000px) {
+      .shell { padding: 0 5%; }
+      .header-note { display: none; }
+      h1 { letter-spacing: -2.5px; }
+      .stage-label { right: -10px; font-size: 9px; }
+      .stage-label span { font-size: 18px; }
+      .halo { width: 270px; height: 270px; }
+      .seat-card { padding: 18px; }
+      .seat-card h3 { font-size: 21px; }
+      .art-aside { font-size: 10px; }
+      .seat-art svg { width: 80px; }
     }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      min-height: 72px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px 16px;
-      border-bottom: 1px solid rgba(23, 60, 44, .12);
-      background: rgba(247, 243, 232, .92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding-top: env(safe-area-inset-top);
-    }
-    .brand {
-      font-family: "Trebuchet MS", ui-sans-serif, sans-serif;
-      font-size: clamp(22px, 5vw, 28px);
-      font-weight: 800;
-      letter-spacing: -1px;
-      text-decoration: none;
-    }
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      align-items: center;
-    }
-    .nav a {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .6px;
-      text-decoration: none;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .nav a.is-current { border-bottom: 2px solid var(--ink); }
-    .cart-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .cart-count {
-      display: grid;
-      min-width: 20px;
-      height: 20px;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--ink);
-      color: var(--accent);
-      font-size: 10px;
-    }
-    .launch-marquee {
-      overflow: hidden;
-      background: var(--ink);
-      color: var(--accent);
-      border-bottom: 1px solid rgba(217, 245, 111, .28);
-    }
-    .launch-marquee-track {
-      display: flex;
-      width: max-content;
-      animation: launch-marquee 18s linear infinite;
-      font-size: 11px;
-      font-weight: 850;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      padding: 9px 0;
-    }
-    .launch-marquee-track span {
-      padding: 0 16px;
-      white-space: nowrap;
-    }
-    @keyframes launch-marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    .view { min-height: calc(100dvh - 220px); }
-    .banner {
-      position: relative;
-      overflow: hidden;
-      min-height: min(78dvh, 640px);
-      display: grid;
-      align-items: end;
-    }
-    .banner img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .banner::after {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(16, 40, 28, .18) 0%, rgba(16, 40, 28, .58) 100%);
-      content: "";
-    }
-    .launch-sticker {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      width: 96px;
-      height: 96px;
-      margin: 0 0 18px;
-      place-items: center;
-      border: 1px solid var(--ink);
-      border-radius: 50%;
-      background: var(--saffron);
-      color: var(--ink);
-      padding: 12px;
-      font-size: 12px;
-      font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: .3px;
-      text-align: center;
-      text-transform: uppercase;
-      transform: rotate(-8deg);
-      box-shadow: 4px 4px 0 rgba(16, 40, 28, .22);
-    }
-    .banner-copy {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
-      padding: 48px 0 56px;
-      color: #f7f3e8;
-    }
-    .kicker {
-      margin-bottom: 14px;
-      font-size: 11px;
-      font-weight: 850;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-    }
-    .banner-copy h1 {
-      margin-bottom: 16px;
-      font-size: clamp(46px, 11vw, 84px);
-      font-weight: 540;
-      letter-spacing: -2.8px;
-      line-height: .92;
-    }
-    .banner-copy p {
-      max-width: 46ch;
-      margin-bottom: 28px;
-      color: rgba(247, 243, 232, .86);
-      font-size: clamp(16px, 3.4vw, 19px);
-      line-height: 1.6;
-    }
-    .banner-cta,
-    .primary-button,
-    .ghost-button {
-      display: inline-flex;
-      min-height: 48px;
-      align-items: center;
-      justify-content: center;
-      border-radius: 999px;
-      padding: 0 20px;
-      font-size: 13px;
-      font-weight: 850;
-      text-decoration: none;
-    }
-    .banner-cta,
-    .primary-button {
-      border: 0;
-      background: var(--accent);
-      color: var(--ink);
-    }
-    .ghost-button {
-      border: 1px solid currentColor;
-      background: transparent;
-    }
-    .page-pad { padding: 48px 0 56px; }
-    .section-heading { max-width: 640px; margin-bottom: 28px; }
-    .section-heading h2 {
-      margin-bottom: 12px;
-      font-size: clamp(32px, 7vw, 52px);
-      font-weight: 540;
-      letter-spacing: -1.8px;
-      line-height: 1;
-    }
-    .section-heading p,
-    .prose p {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.65;
-    }
-    .benefit-grid,
-    .trust-grid {
-      display: grid;
-      gap: 12px;
-      margin: 28px 0 8px;
-    }
-    .benefit, .trust {
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--surface);
-      padding: 18px 20px;
-    }
-    .benefit strong, .trust strong {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 14px;
-    }
-    .benefit p, .trust p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.55;
-    }
-    .product-list { display: grid; gap: 18px; }
-    .product {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: var(--surface);
-    }
-    .product img {
-      width: 100%;
-      height: min(52vw, 340px);
-      object-fit: cover;
-    }
-    .product-copy { padding: 22px 22px 26px; }
-    .product-tag {
-      display: inline-block;
-      margin-bottom: 10px;
-      font-size: 10px;
-      font-weight: 850;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }
-    .product h3 {
-      margin-bottom: 10px;
-      font-size: clamp(26px, 6vw, 34px);
-      font-weight: 560;
-      letter-spacing: -1px;
-    }
-    .product-copy > p {
-      margin-bottom: 16px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.65;
-    }
-    .facts { margin: 0 0 18px; padding: 0; list-style: none; }
-    .facts li {
-      border-top: 1px solid var(--line);
-      padding: 8px 0;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .option-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-    .option {
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      background: transparent;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .option[aria-pressed="true"] { background: var(--accent); }
-    .add-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
-    .notice {
-      border: 1px solid rgba(23, 60, 44, .18);
-      border-radius: 16px;
-      background: #eef4d8;
-      padding: 14px 16px;
-      font-size: 13px;
-      line-height: 1.55;
-    }
-    .empty, .cart-total {
-      font-size: 15px;
-      line-height: 1.6;
-    }
-    .cart-list { display: grid; gap: 12px; margin: 22px 0; }
-    .cart-item {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 12px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--surface);
-      padding: 16px;
-    }
-    .cart-item strong { display: block; margin-bottom: 4px; }
-    .cart-item span { color: var(--muted); font-size: 13px; }
-    .qty {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .qty button {
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: white;
-    }
-    .contact-grid { display: grid; gap: 18px; }
-    .contact-card {
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--surface);
-      padding: 22px;
-    }
-    .contact-card a { font-weight: 750; }
-    .map-wrap {
-      overflow: hidden;
-      border-radius: 20px;
-      border: 1px solid var(--line);
-      min-height: 280px;
-    }
-    .map-wrap iframe {
-      display: block;
-      width: 100%;
-      height: 320px;
-      border: 0;
-    }
-    .note {
-      margin: 22px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.55;
-    }
-    .site-footer { background: #12281d; color: #eef4e4; }
-    .site-footer .shell {
-      padding-left: max(28px, env(safe-area-inset-left, 0px));
-      padding-right: max(28px, env(safe-area-inset-right, 0px));
-    }
-    .footer-grid { display: grid; gap: 28px; padding: 48px 0 28px; }
-    .footer-brand .brand { display: inline-block; margin-bottom: 12px; color: #f7f3e8; }
-    .footer-brand p {
-      max-width: 36ch;
-      margin: 0;
-      color: rgba(238, 244, 228, .72);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-    .footer-col h2 {
-      margin: 0 0 12px;
-      font-size: 12px;
-      font-weight: 850;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-    }
-    .footer-col ul { margin: 0; padding: 0; list-style: none; }
-    .footer-col li { margin: 0 0 8px; }
-    .footer-col a, .footer-col p {
-      overflow-wrap: anywhere;
-      color: rgba(238, 244, 228, .78);
-      font-size: 14px;
-      line-height: 1.5;
-      text-decoration: none;
-    }
-    .footer-col a:hover { color: var(--accent); }
-    .footer-col p { margin: 0; }
-    .footer-trust {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-top: 1px solid rgba(238, 244, 228, .12);
-      padding: 18px 0;
-    }
-    .footer-trust span {
-      border: 1px solid rgba(238, 244, 228, .22);
-      border-radius: 999px;
-      padding: 7px 11px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .8px;
-      text-transform: uppercase;
-    }
-    .footer-legal {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px 18px;
-      border-top: 1px solid rgba(238, 244, 228, .12);
-      padding: 16px 0 max(28px, env(safe-area-inset-bottom));
-      color: rgba(238, 244, 228, .62);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-    .footer-legal p { margin: 0; }
-    @media (min-width: 720px) {
-      .benefit-grid, .trust-grid, .contact-grid { grid-template-columns: 1fr 1fr; }
-      .product {
-        display: grid;
-        grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr);
-      }
-      .product img { height: 100%; min-height: 320px; }
-      .product-copy { padding: 32px; }
-      .footer-grid {
-        grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
-        gap: 36px;
-        padding-top: 56px;
-      }
-      .site-footer .shell {
-        padding-left: max(40px, env(safe-area-inset-left, 0px));
-        padding-right: max(40px, env(safe-area-inset-right, 0px));
-      }
-    }
-    @media (max-width: 430px) {
-      .launch-sticker {
-        width: 84px;
-        height: 84px;
-        font-size: 11px;
-      }
+    @media (max-width: 700px) {
+      header { height: 78px; }
+      .brand { font-size: 23px; }
+      .edition { font-size: 8px; }
+      .experience header { gap: 10px; }
+      .experience header .brand { font-size: 20px; }
+      .experience header .back-button { padding: 9px 10px; font-size: 11px; }
+      .landing-hero { grid-template-columns: 1fr; gap: 0; }
+      .hero-copy { padding: 40px 0 5px; text-align: center; }
+      .hero-copy .eyebrow, .tiny-note { justify-content: center; }
+      h1 { font-size: 52px; }
+      .intro { margin-left: auto; margin-right: auto; }
+      .product-stage { min-height: 335px; }
+      .product-stage .can { width: 190px; height: 260px; }
+      .stage-label { right: 4%; top: 60px; }
+      .little-star { left: 12%; top: 30px; }
+      .puff-one { left: 15%; bottom: 55px; }
+      .puff-two { right: 12%; bottom: 40px; }
+      .puff-three { right: 22%; top: 13px; }
+      .stage-caption { bottom: 0; font-size: 8px; }
+      .selection { padding-top: 28px; }
+      .section-heading { align-items: flex-start; }
+      .section-heading h2 { font-size: 10px; }
+      .section-heading p { font-size: 9px; text-align: right; max-width: 130px; }
+      .cards { grid-template-columns: 1fr; gap: 13px; }
+      .seat-card { padding: 20px 24px; }
+      .seat-art { height: 85px; }
+      .seat-card h3 { font-size: 26px; }
+      .seat-card p { max-width: none; font-size: 12px; }
+      .art-aside { font-size: 15px; margin-right: 10px; }
+      .seat-art svg { width: 105px; }
+      footer { flex-wrap: wrap; justify-content: center; padding: 22px 0; text-align: center; }
+      .footer-center { width: 100%; order: -1; }
+      .detail-hero { grid-template-columns: 1fr; padding: 40px 0; gap: 15px; }
+      .detail-hero h1 { font-size: 50px; }
+      .detail-hero .intro { margin-left: 0; }
+      .detail-stage { min-height: 355px; }
+      .detail-stage .can { width: 220px; height: 300px; }
+      .detail-sticker { right: 5%; }
+      .detail-section { padding: 55px 0; }
+      .benefits { grid-template-columns: 1fr; gap: 28px; }
+      .benefit-number { margin-bottom: 15px; }
+      .benefit p { max-width: none; }
+      .closing { padding: 30px; flex-direction: column; align-items: flex-start; margin-bottom: 65px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .launch-marquee-track {
-        animation: none;
-        width: 100%;
-        justify-content: center;
-      }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal, [data-seat="back"] .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header shell">
-    <a class="brand" href="#home">FarmWagon</a>
-    <nav class="nav" aria-label="Site">
-      <a href="#home" data-nav="home">Home</a>
-      <a href="#products" data-nav="products">Products</a>
-      <a class="cart-link" href="#cart" data-nav="cart">Cart <span class="cart-count" id="cartCount">0</span></a>
-      <a href="#contact" data-nav="contact">Contact</a>
-      <a href="#about" data-nav="about">About</a>
-    </nav>
-  </header>
-  <div class="launch-marquee" role="status" aria-label="Launching soon">
-    <div class="launch-marquee-track" aria-hidden="true">
-      <span>★ Launching Soon</span><span>★ Launching Soon</span><span>★ Launching Soon</span><span>★ Launching Soon</span>
-      <span>★ Launching Soon</span><span>★ Launching Soon</span><span>★ Launching Soon</span><span>★ Launching Soon</span>
-    </div>
+  <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="can-body" x1="0" x2="1"><stop stop-color="#1b462e"/><stop offset=".45" stop-color="#365e3e"/><stop offset="1" stop-color="#173f29"/></linearGradient>
+      <linearGradient id="metal" x1="0" x2="1"><stop stop-color="#a5ad9a"/><stop offset=".4" stop-color="#edf0df"/><stop offset="1" stop-color="#9ca68c"/></linearGradient>
+      <radialGradient id="puff-fill" cx=".35" cy=".3"><stop stop-color="#fffdf0"/><stop offset=".75" stop-color="#eee6c9"/><stop offset="1" stop-color="#d6cba8"/></radialGradient>
+      <symbol id="leaf" viewBox="0 0 32 38"><path d="M16 34V15M16 26C3 27 1 17 2 11c10-1 16 6 14 15Zm0-9C15 5 23 1 30 2c1 10-4 17-14 15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="puff" viewBox="0 0 60 60"><path d="M14 9C20 2 31 5 35 8c9-3 17 3 17 11 8 7 6 17 0 22-1 10-14 15-22 11-9 5-18-1-19-9C0 37 2 24 8 20 6 15 9 10 14 9Z" fill="url(#puff-fill)"/><path d="m18 18 5 4m15-8-3 5M15 35l5-3m18 8 4 2" stroke="#b3a174" stroke-width="2" stroke-linecap="round" opacity=".6"/></symbol>
+      <symbol id="product-can" viewBox="0 0 240 330">
+        <ellipse cx="120" cy="304" rx="91" ry="15" fill="#9ea38c" opacity=".22"/>
+        <path d="M33 35h174v252c0 25-174 25-174 0Z" fill="url(#can-body)"/>
+        <ellipse cx="120" cy="36" rx="87" ry="22" fill="url(#metal)"/>
+        <ellipse cx="120" cy="33" rx="79" ry="16" fill="#c6ceba" stroke="#7f8e76" stroke-width="1.5"/>
+        <ellipse cx="120" cy="32" rx="70" ry="12" fill="none" stroke="#a2af94"/>
+        <path d="M107 27c0-6 28-6 28 0v7c0 7-28 7-28 0Z" fill="#a2ae97" stroke="#7b8b73"/>
+        <ellipse cx="121" cy="29" rx="8" ry="3" fill="#dbe1cf"/>
+        <path d="M36 284c35 16 135 16 168 0v8c-30 20-140 20-168 0Z" fill="url(#metal)"/>
+        <path d="M39 59v218" stroke="#9eaf7d" opacity=".15" stroke-width="3"/>
+        <g fill="#e9e7bc" text-anchor="middle" font-family="Arial, sans-serif">
+          <use href="#leaf" x="109" y="65" width="22" height="27" style="color:#e9e7bc"/>
+          <text x="120" y="110" font-size="21" font-weight="bold" letter-spacing="-1">farmwagon.</text>
+          <text x="120" y="129" font-size="7" letter-spacing="3">A LITTLE GOOD, EVERY DAY</text>
+          <text x="120" y="169" font-size="31" font-weight="bold" letter-spacing="2">MAKHANA</text>
+          <text x="120" y="186" font-size="8" letter-spacing="3">FLAVOURED · PET JAR</text>
+        </g>
+        <path d="M41 241c31-38 122-37 159 0" fill="none" stroke="#b3bf83" opacity=".5"/>
+        <use href="#puff" x="58" y="210" width="52" height="52" transform="rotate(-15 84 236)"/>
+        <use href="#puff" x="100" y="221" width="59" height="59"/>
+        <use href="#puff" x="141" y="211" width="43" height="43"/>
+        <g stroke="#c1cc90" fill="none" opacity=".7"><path d="M58 268c-8-7-10-19-3-25m1 18-10-4m9-3 7-9M179 270c12-6 18-17 16-27m-9 19 13-1m-8-8-4-9"/></g>
+      </symbol>
+      <symbol id="back-art" viewBox="0 0 110 85"><g stroke="#435a31" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m14 50 62-8 12 8-61 9Zm9 9-5 20m64-27 4 22M37 33l-4-16 31-4 6 17M39 33l4 10m21-13 2 13"/><path d="m43 26 9 1 4-6m-5 13 9-2M5 22l7 3m64-16 5-5m3 22 8-2"/><path d="m67 58 13-15 17 7-12 16Z" fill="#d4dfb6"/><path d="m74 58 10 5"/></g><text x="3" y="12" fill="#435a31" font-size="13" transform="rotate(-10)">z z</text></symbol>
+      <symbol id="middle-art" viewBox="0 0 110 85"><g stroke="#9c714e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m16 49 67-5 11 9-66 6Zm8 10-3 20m66-24 3 23M37 33l-3-19 33-2 2 20M40 33l3 13m21-13 2 12"/><path d="m35 45 21-2 5 8-22 2Zm36-5 9-3 3 8-9 3M43 21l8 3 7-5"/><path d="m8 17 3-7 3 7 7 3-7 3-3 7-3-7-7-3Zm79-5 2-5 2 5 5 2-5 2-2 5-2-5-5-2Z"/></g></symbol>
+      <symbol id="front-art" viewBox="0 0 110 85"><g stroke="#526d7c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 47h78v9H16Zm9 9v23m59-23v23M38 31V10h33v21M43 31v15m23-15v15M42 18h25M33 44h28v-6H33Zm37-1h12v-8H70Z"/><path d="m81 20 4 4 8-9"/></g></symbol>
+      <symbol id="clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor"/><path d="M10 5v5l3 2" fill="none" stroke="currentColor" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="landing" class="shell">
+    <header>
+      <a class="brand" href="#" aria-label="Farmwagon home"><svg aria-hidden="true"><use href="#leaf"/></svg>farmwagon<span class="brand-dot">.</span></a>
+      <span class="header-note">Good food. A little less ordinary.</span>
+      <span class="edition">THE CLASSROOM EDITION ↗</span>
+    </header>
+    <main>
+      <section class="landing-hero" aria-labelledby="landing-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Same makhana. Different energy.</p>
+          <h1 id="landing-title" tabindex="-1">Where do<br>you <span>sit?</span></h1>
+          <p class="intro">Flavoured makhana in a PET jar. Three ways to explain it.<br>Pick your classroom personality. We’ll do the rest.</p>
+          <div class="tiny-note"><svg aria-hidden="true"><use href="#leaf"/></svg>A little nostalgia. A whole lot of crunch.</div>
+        </div>
+        <div class="product-stage" role="img" aria-label="Illustration of a green Farmwagon sealed makhana can surrounded by makhana">
+          <div class="halo"></div>
+          <span class="little-star" aria-hidden="true">✳</span>
+          <svg class="can landing-can" aria-hidden="true"><use href="#product-can"/></svg>
+          <div class="stage-label" aria-hidden="true">small snack.<br><span>big main<br>character energy.</span></div>
+          <svg class="floating-puff puff-one" aria-hidden="true"><use href="#puff"/></svg>
+          <svg class="floating-puff puff-two" aria-hidden="true"><use href="#puff"/></svg>
+          <svg class="floating-puff puff-three" aria-hidden="true"><use href="#puff"/></svg>
+          <span class="stage-caption">Flavoured makhana · Himalayan Pink Salt, Peri Peri, Mint</span>
+        </div>
+      </section>
+      <section class="selection" aria-labelledby="selection-title">
+        <div class="section-heading"><h2 id="selection-title">Choose your seat</h2><p>No wrong answers. Just different vibes.</p></div>
+        <div class="cards">
+          <button type="button" class="seat-card back-card" data-choice="back">
+            <div class="card-top"><span class="seat-number">SEAT 01 / THE BACK</span><span class="pill">Unfiltered</span></div>
+            <div class="seat-art" aria-hidden="true"><svg><use href="#back-art"/></svg><span class="art-aside">attendance? optional.<br>snacking? compulsory.</span></div>
+            <h3>Backbencher</h3>
+            <p>Zero filter. Full flavour. A little roast with<br>your roasted makhana.</p>
+            <div class="card-bottom"><span>Let’s cause a little crunch</span><span class="arrow" aria-hidden="true">↗</span></div>
+          </button>
+          <button type="button" class="seat-card middle-card" data-choice="middle">
+            <div class="card-top"><span class="seat-number">SEAT 02 / THE MIDDLE</span><span class="pill">Best of both</span></div>
+            <div class="seat-art" aria-hidden="true"><svg><use href="#middle-art"/></svg><span class="art-aside">a little focus.<br>a little daydream.</span></div>
+            <h3>Middle row student</h3>
+            <p>A bit of wit. A bit of wisdom. The perfect<br>balance of fun and functional.</p>
+            <div class="card-bottom"><span>Find my happy middle</span><span class="arrow" aria-hidden="true">↗</span></div>
+          </button>
+          <button type="button" class="seat-card front-card" data-choice="front">
+            <div class="card-top"><span class="seat-number">SEAT 03 / THE FRONT</span><span class="pill">To the point</span></div>
+            <div class="seat-art" aria-hidden="true"><svg><use href="#front-art"/></svg><span class="art-aside">NOTES READY.<br>SNACK SORTED. ✓</span></div>
+            <h3>Front row student</h3>
+            <p>All the good stuff. None of the noise.<br>Consider this your well-organised snack break.</p>
+            <div class="card-bottom"><span>Give me the essentials</span><span class="arrow" aria-hidden="true">↗</span></div>
+          </button>
+        </div>
+        <p class="auto-note"><svg aria-hidden="true"><use href="#clock"/></svg>Can’t decide? We’ll save you a front-row seat in <span id="countdown">40</span>s.</p>
+      </section>
+      <section class="goods" id="goods" aria-labelledby="goods-title">
+        <div class="section-heading"><h2 id="goods-title">The goods</h2><p>One product. Three flavours.</p></div>
+        <article class="goods-card">
+          <h3>Flavoured Makhana</h3>
+          <p class="lede">Roasted in olive oil at a perfect temperature. Crispy, savoury, made to wake up the taste buds. Himalayan Pink Salt, Peri Peri, and Mint in a PET jar.</p>
+          <div class="goods-meta">
+            <p><strong>Flavours</strong>Himalayan Pink Salt · Peri Peri · Mint</p>
+            <p><strong>PET jar</strong>30g ₹80 · 60g ₹160 · 90g ₹240</p>
+          </div>
+          <p class="goods-note">GST and shipping charges at checkout. Orders stay closed until the FSSAI licence is issued.</p>
+        </article>
+      </section>
+    </main>
+    <footer><span>© <span class="year">2026</span> Farmwagon</span><span class="footer-center">Thoughtfully packed <span>✳</span> Unapologetically crunchy</span><span>Made for every kind of you.</span></footer>
   </div>
 
-  <main>
-    <section class="view" id="homeView">
-      <div class="banner" aria-labelledby="bannerTitle">
-        <img src="images/harvest.jpg" alt="Bowl of makhana on a farm table at sunset">
-        <div class="shell">
-          <div class="banner-copy">
-            <span class="launch-sticker">Launching<br>Soon</span>
-            <p class="kicker">Jagat Food and Beverages · Patna</p>
-            <h1 id="bannerTitle">FarmWagon</h1>
-            <p>Makhana from the wetlands of Bihar — a light, crunchy fox nut we provide for everyday tables.</p>
-            <a class="banner-cta" href="#products">See the products</a>
+  <div id="experience" class="experience" hidden>
+    <div class="shell">
+      <header>
+        <a class="brand" href="#" data-home aria-label="Farmwagon home"><svg aria-hidden="true"><use href="#leaf"/></svg>farmwagon<span class="brand-dot">.</span></a>
+        <button type="button" class="back-button" data-home>← Choose another seat</button>
+      </header>
+      <main>
+        <section class="detail-hero" aria-labelledby="detail-title">
+          <div>
+            <span class="detail-tag" id="detail-tag"></span>
+            <h1 id="detail-title" tabindex="-1"></h1>
+            <p class="intro" id="detail-intro"></p>
+            <a class="detail-cta" href="#inside"><span id="detail-cta"></span><span aria-hidden="true">↓</span></a>
           </div>
-        </div>
-      </div>
-      <div class="page-pad shell">
-        <div class="section-heading">
-          <h2>What makhana is, and why we provide it</h2>
-          <p>Makhana (fox nut) is popped from the seeds of Euryale ferox. FarmWagon sources it from Bihar wetlands, then provides it roasted in olive oil — a traditional snack with a clean crunch.</p>
-        </div>
-        <div class="benefit-grid">
-          <article class="benefit"><strong>Light, protein-forward crunch</strong><p>A pantry snack with a satisfying bite, typically enjoyed as a lighter alternative to fried namkeen.</p></article>
-          <article class="benefit"><strong>Sourced in Bihar</strong><p>Handpicked makhana from wetland farms, provided for freshness rather than long, anonymous supply chains.</p></article>
-          <article class="benefit"><strong>Three honest flavours</strong><p>Olive-oil roasted jars in Himalayan Pink Salt, Peri Peri, and Mint — the same crunch, three ways.</p></article>
-          <article class="benefit"><strong>Everyday, not medicinal</strong><p>We describe the food as provided. Nutrition, allergens, and serving guidance always follow the final label.</p></article>
-        </div>
-        <div class="section-heading" style="margin-top:40px">
-          <h2>How we work</h2>
-          <p>FarmWagon is provided by Jagat Food and Beverages with standard procedures and a clean, hygienic workplace.</p>
-        </div>
-        <div class="trust-grid">
-          <article class="trust"><strong>GST registered</strong><p>The firm is GST registered. Registration numbers are held on file and can be shared when required.</p></article>
-          <article class="trust"><strong>UDYAM (MSME) certified</strong><p>Registered as a micro enterprise. The UDYAM number is not published on this page.</p></article>
-          <article class="trust"><strong>Standard procedures</strong><p>Batch production follows documented food-handling routines and a hygienic work environment.</p></article>
-          <article class="trust"><strong>FSSAI licence</strong><p>Licence number to be added once generated. Purchases stay closed until then.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="view page-pad shell" id="productsView" hidden>
-      <div class="section-heading">
-        <h2>The goods</h2>
-        <p>Olive-oil roasted jars. Choose a flavour and size, add it to the bag — orders open after the FSSAI licence is issued.</p>
-      </div>
-      <div class="product-list">
-        <article class="product" id="flavoured">
-          <img src="images/flavoured-makhana.jpg" alt="Jars of flavoured makhana">
-          <div class="product-copy">
-            <span class="product-tag">Olive oil roasted · PET jar</span>
-            <h3>Flavoured Makhana</h3>
-            <p>Roasted in olive oil. Himalayan Pink Salt, Peri Peri, and Mint.</p>
-            <ul class="facts">
-              <li>Olive-oil roasted for a crisp finish</li>
-              <li>Three flavours in a convenient jar</li>
-              <li>Made for desks, tiffins, and travel</li>
-            </ul>
-            <div class="option-row" id="flavourChoices"></div>
-            <div class="option-row" id="flavouredPacks"></div>
-            <div class="add-row">
-              <button class="primary-button" type="button" data-add="flavoured">Add to bag</button>
-            </div>
+          <div class="detail-stage" role="img" aria-label="Illustration of the Farmwagon sealed makhana can">
+            <div class="halo"></div>
+            <svg class="can" aria-hidden="true"><use href="#product-can"/></svg>
+            <svg class="floating-puff puff-one" aria-hidden="true"><use href="#puff"/></svg>
+            <svg class="floating-puff puff-three" aria-hidden="true"><use href="#puff"/></svg>
+            <span class="detail-sticker" id="detail-sticker"></span>
           </div>
-        </article>
-      </div>
-      <p class="note">Nutrition, ingredients, allergens, storage, and serving guidance must match the final label. GST and shipping would apply at checkout when orders open.</p>
-    </section>
-
-    <section class="view page-pad shell" id="cartView" hidden>
-      <div class="section-heading">
-        <h2>Your bag</h2>
-        <p>Build a list of products. Checkout stays closed until the FSSAI licence is in place.</p>
-      </div>
-      <p class="notice">FSSAI licence is under process. FarmWagon is not accepting any orders right now. You can add items to this bag, but nothing will be billed or shipped.</p>
-      <div class="cart-list" id="cartItems"></div>
-      <p class="cart-total" id="cartTotal"></p>
-    </section>
-
-    <section class="view page-pad shell" id="contactView" hidden>
-      <div class="section-heading">
-        <h2>Contact</h2>
-        <p>Jagat Food and Beverages · FarmWagon · Patna, Bihar</p>
-      </div>
-      <div class="contact-grid">
-        <article class="contact-card">
-          <p class="kicker">Consumer complaint</p>
-          <p><a href="mailto:jagatfoodandbeverages@gmail.com">jagatfoodandbeverages@gmail.com</a></p>
-        </article>
-        <article class="contact-card">
-          <p class="kicker">Enquiry</p>
-          <p><a href="mailto:jagatfoodandbeverages@gmail.com">jagatfoodandbeverages@gmail.com</a></p>
-        </article>
-        <article class="contact-card">
-          <p class="kicker">Instagram</p>
-          <p><a href="https://www.instagram.com/farmwagon.in" rel="noopener noreferrer" target="_blank">@farmwagon.in</a></p>
-        </article>
-        <article class="contact-card">
-          <p class="kicker">Address</p>
-          <p>Lohiya Path, Jagdeo Path, Patna, Bihar</p>
-        </article>
-      </div>
-      <div class="map-wrap" style="margin-top:22px">
-        <iframe title="FarmWagon on Lohiya Path, Jagdeo Path, Patna" src="https://maps.google.com/maps?q=Lohiya%20Path%2C%20Jagdeo%20Path%2C%20Patna%2C%20Bihar&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </section>
-
-    <section class="view page-pad shell" id="aboutView" hidden>
-      <div class="section-heading">
-        <h2>About us</h2>
-        <p>FarmWagon is a registered trademark of Jagat Food and Beverages.</p>
-      </div>
-      <div class="prose">
-        <p>Jagat Food and Beverages is a Patna firm built around one Bihar crop: makhana. The work started with wetland fox nut — popped and sorted so a pantry snack from Mithila’s ponds could travel as an olive-oil roasted jar.</p>
-        <p>FarmWagon is the name we provide it under. Flavoured jars — Himalayan Pink Salt, Peri Peri, Mint — for people who want the crunch already done. The processing unit follows standard food procedures and a hygienic routine while the FSSAI licence is completed.</p>
-        <p>No licence number is printed here yet. When it is generated, it will sit on this page and on the product.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="#home">FarmWagon</a>
-        <p>Farm-grown makhana from Bihar. This website is not yet live for purchase — FSSAI licence is still under process.</p>
-      </div>
-      <div class="footer-col">
-        <h2>Products</h2>
-        <ul>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#cart">Cart</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2>Company</h2>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2>Help &amp; support</h2>
-        <p><a href="mailto:jagatfoodandbeverages@gmail.com">jagatfoodandbeverages@gmail.com</a></p>
-        <p>Lohiya Path, Jagdeo Path, Patna</p>
-      </div>
+        </section>
+        <div class="ticker" aria-hidden="true"><div class="ticker-track" id="detail-ticker"></div></div>
+        <section class="detail-section" id="inside" aria-labelledby="inside-title">
+          <p class="eyebrow reveal" id="inside-eyebrow"></p>
+          <h2 class="reveal" id="inside-title"></h2>
+          <div class="benefits" id="benefits"></div>
+        </section>
+        <section class="closing reveal">
+          <div><h2 id="closing-title"></h2><p id="closing-copy"></p></div>
+          <button type="button" class="back-button" data-home>← Back to the classroom</button>
+        </section>
+        <p class="product-disclaimer">Illustration is conceptual. The product is flavoured makhana in a PET jar. Refer to the actual jar for ingredients, allergens, nutritional information, and storage.</p>
+      </main>
+      <footer><span>© <span class="year">2026</span> Farmwagon</span><span class="footer-center">Same jar. Your kind of crunch.</span><span>Made for every kind of you.</span></footer>
     </div>
-    <div class="shell footer-trust">
-      <span>GST registered</span>
-      <span>UDYAM / MSME</span>
-      <span>Hygienic workplace</span>
-      <span>FSSAI licence pending</span>
-    </div>
-    <div class="shell footer-legal">
-      <p>© <span id="year"></span> FarmWagon · Jagat Food and Beverages · Made in Bihar</p>
-      <p>FSSAI licence no. to be added once generated</p>
-    </div>
-  </footer>
+  </div>
   <script>
-    const products = {
-      flavoured: {
-        name: 'Flavoured Makhana',
-        packs: [{ label: '30g', price: 80 }, { label: '60g', price: 160 }, { label: '90g', price: 240 }],
-        flavours: ['Himalayan Pink Salt', 'Peri Peri', 'Mint']
+    const stories = {
+      back: {
+        tag: 'Seat 01 / Backbench energy',
+        title: 'Bro. Syllabus chhodo. Crunch pakdo.',
+        intro: 'Lecture going on. Brain gone off. Then Farmwagon flavoured makhana enters the chat. Olive-oil roasted puffs in a PET jar. Full snack scene, zero boring explanation. English thoda broken. Crunch fully working.',
+        cta: 'Okay but what is this?', sticker: 'Topper nahi. Top snack.',
+        ticker: ['✳ LAST BENCH. FIRST BITE.', '✳ LESS BLAH. MORE CRUNCH.', '✳ CAN WE SKIP TO SNACK BREAK?'],
+        eyebrow: 'Important notes. Not in exam.',
+        heading: 'Small puff. Full attitude.',
+        benefits: [
+          ['Makhana hai, magic nahi.', 'Fox nuts, aka popped water lily seeds. Light, crisp, roasted little legends. Fancy name bolke impress karna? Your wish, bro. We just here for the crunch.'],
+          ['PET jar. Scene sorted.', '30g, 60g, 90g. Peri Peri, Pink Salt, Mint. No sad pouch doing gymnastics in your bag. Check the jar before opening. Even backbenchers have standards, okay?'],
+          ['Break ka main character.', 'Between lectures, during a movie, after one very long “quick call”. Open, munch, enjoy. Sharing with front row? Optional. Being smug? Natural.']
+        ],
+        closingTitle: 'Attendance low. Snack game high.',
+        closingCopy: 'Farmwagon makhana. For that “bas ek aur” moment. Actual ingredients and nutrition? Pack pe padh lena. We roast the vibe, not the facts.'
+      },
+      middle: {
+        tag: 'Seat 02 / A happy middle',
+        title: 'A little focus. A little flavour.',
+        intro: 'For the note-taker with doodles in the margins. Meet Farmwagon flavoured makhana: olive-oil roasted, delightfully crisp puffs in a PET jar. Himalayan Pink Salt, Peri Peri, or Mint. A thoughtful little pause between the things you have to do and the things you love.',
+        cta: 'Meet your break-time muse', sticker: 'Balance, with a crunch.',
+        ticker: ['✳ MAKE ROOM FOR A LITTLE JOY', '✳ A CRISP CHANGE OF PACE', '✳ YOUR DESK’S COLOURFUL PLUS-ONE'],
+        eyebrow: 'The sweet spot of snack time',
+        heading: 'Good breaks make bright days.',
+        benefits: [
+          ['A familiar favourite, reimagined.', 'Makhana, also known as fox nuts or popped water lily seeds, brings a delicate crunch to your everyday. Roasted and ready for a change of pace.'],
+          ['A jar with a plan.', 'PET jars in 30g, 60g, and 90g keep the crunch neat until you open it. A tidy companion for your desk, your bag, and your next little adventure.'],
+          ['Fits between everything.', 'A creative brainstorm. An afternoon chapter. A catch-up with friends. There is no perfect time for a break—just a little space you make for yourself.']
+        ],
+        closingTitle: 'Your everyday, with a little extra.',
+        closingCopy: 'Not too serious. Not all play. Just Farmwagon makhana and a moment that is entirely yours. Pick a different seat whenever the mood changes.'
+      },
+      front: {
+        tag: 'Seat 03 / The essentials',
+        title: 'A considered choice. A satisfying crunch.',
+        intro: 'Farmwagon flavoured makhana offers olive-oil roasted fox nuts in a PET jar. Himalayan Pink Salt, Peri Peri, and Mint. A straightforward snack for your workday, study session, or time away from the screen.',
+        cta: 'Explore the product', sticker: 'Simply. Clearly. Crunchy.',
+        ticker: ['FLAVOURED MAKHANA', 'PET JAR', 'PINK SALT · PERI PERI · MINT'],
+        eyebrow: 'Product overview',
+        heading: 'The details that matter.',
+        benefits: [
+          ['The product', 'Flavoured makhana — fox nuts roasted in olive oil. Himalayan Pink Salt, Peri Peri, and Mint. Light, crisp, and ready to eat.'],
+          ['The packaging', 'PET jar: 30g ₹80, 60g ₹160, 90g ₹240. GST and shipping at checkout. Follow the storage and consumption instructions on the jar.'],
+          ['The occasion', 'Suitable for a pause between meetings, a study break, or a relaxed evening. Consult the pack for serving information, ingredients, allergens, and nutritional details.']
+        ],
+        closingTitle: 'A simple addition to your day.',
+        closingCopy: 'Farmwagon makhana. Clearly presented, thoughtfully packed, and ready for your next snack break. For verified product specifications, always refer to the actual packaging.'
       }
     };
-    const views = {
-      home: document.getElementById('homeView'),
-      products: document.getElementById('productsView'),
-      cart: document.getElementById('cartView'),
-      contact: document.getElementById('contactView'),
-      about: document.getElementById('aboutView')
-    };
-    const selection = {
-      flavoured: { pack: 0, flavour: 'Himalayan Pink Salt' }
-    };
+    const landing = document.getElementById('landing');
+    const experience = document.getElementById('experience');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+    let observer;
+    let deadline;
+    const setText = (id, value) => { document.getElementById(id).textContent = value; };
 
-    function loadCart() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('farmwagon-bag') || '[]');
-        if (!Array.isArray(saved)) return [];
-        return saved.filter(item => item && typeof item.key === 'string' && item.key.startsWith('flavoured:'));
-      } catch (error) {
-        return [];
-      }
+    function stopCountdown() {
+      window.clearInterval(timer);
     }
-    let cart = loadCart();
-    function saveCart() {
-      localStorage.setItem('farmwagon-bag', JSON.stringify(cart));
+
+    function startCountdown() {
+      stopCountdown();
+      deadline = Date.now() + 40000;
+      setText('countdown', '40');
+      timer = window.setInterval(() => {
+        const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        setText('countdown', String(remaining));
+        if (remaining === 0) {
+          stopCountdown();
+          window.location.hash = 'front';
+        }
+      }, 250);
     }
-    saveCart();
-    function formatPrice(price) {
-      return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price);
-    }
-    function renderOptions(containerId, values, selected, attr) {
-      const root = document.getElementById(containerId);
-      root.replaceChildren(...values.map((value, index) => {
-        const button = document.createElement('button');
-        button.className = 'option';
-        button.type = 'button';
-        button.dataset[attr] = String(index);
-        const label = typeof value === 'string' ? value : value.label + ' · ' + formatPrice(value.price);
-        button.textContent = label;
-        button.setAttribute('aria-pressed', String(index === selected));
-        return button;
-      }));
-    }
-    function syncOptions() {
-      renderOptions('flavouredPacks', products.flavoured.packs, selection.flavoured.pack, 'flavouredPack');
-      renderOptions('flavourChoices', products.flavoured.flavours, products.flavoured.flavours.indexOf(selection.flavoured.flavour), 'flavour');
-    }
-    function cartCount() {
-      return cart.reduce((total, item) => total + item.quantity, 0);
-    }
-    function cartSubtotal() {
-      return cart.reduce((total, item) => total + item.price * item.quantity, 0);
-    }
-    function renderCart() {
-      document.getElementById('cartCount').textContent = String(cartCount());
-      const list = document.getElementById('cartItems');
-      const total = document.getElementById('cartTotal');
-      if (cart.length === 0) {
-        list.replaceChildren();
-        const empty = document.createElement('p');
-        empty.className = 'empty';
-        empty.textContent = 'Your bag is empty. Choose a size on Products.';
-        list.append(empty);
-        total.textContent = '';
+
+    function revealSections() {
+      if (observer) observer.disconnect();
+      const sections = experience.querySelectorAll('.reveal');
+      sections.forEach(section => section.classList.remove('visible'));
+      if (!('IntersectionObserver' in window) || reducedMotion.matches) {
+        sections.forEach(section => section.classList.add('visible'));
         return;
       }
-      list.replaceChildren(...cart.map(item => {
-        const row = document.createElement('article');
-        row.className = 'cart-item';
-        const copy = document.createElement('div');
-        const name = document.createElement('strong');
-        name.textContent = item.name;
-        const meta = document.createElement('span');
-        meta.textContent = [item.flavour, item.pack, formatPrice(item.price)].filter(Boolean).join(' · ');
-        copy.append(name, meta);
-        const qty = document.createElement('div');
-        qty.className = 'qty';
-        const minus = document.createElement('button');
-        minus.type = 'button';
-        minus.dataset.key = item.key;
-        minus.dataset.delta = '-1';
-        minus.setAttribute('aria-label', 'Decrease quantity');
-        minus.textContent = '−';
-        const count = document.createElement('span');
-        count.textContent = String(item.quantity);
-        const plus = document.createElement('button');
-        plus.type = 'button';
-        plus.dataset.key = item.key;
-        plus.dataset.delta = '1';
-        plus.setAttribute('aria-label', 'Increase quantity');
-        plus.textContent = '+';
-        qty.append(minus, count, plus);
-        row.append(copy, qty);
-        return row;
-      }));
-      total.textContent = 'Subtotal ' + formatPrice(cartSubtotal()) + ' · not billed while the licence is pending.';
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      sections.forEach(section => observer.observe(section));
     }
-    function addProduct(id) {
-      const product = products[id];
-      if (!product) return;
-      const pack = product.packs[selection[id].pack];
-      const flavour = selection[id].flavour || '';
-      const key = [id, flavour, pack.label].join(':');
-      const existing = cart.find(item => item.key === key);
-      if (existing) existing.quantity += 1;
-      else cart.push({ key, name: product.name, flavour, pack: pack.label, price: pack.price, quantity: 1 });
-      saveCart();
-      renderCart();
-    }
-    function showView(name) {
-      const view = views[name] ? name : 'home';
-      Object.entries(views).forEach(([key, node]) => { node.hidden = key !== view; });
-      document.querySelectorAll('[data-nav]').forEach(link => {
-        link.classList.toggle('is-current', link.dataset.nav === view);
-      });
-      const titles = {
-        home: 'FarmWagon',
-        products: 'FarmWagon — Products',
-        cart: 'FarmWagon — Cart',
-        contact: 'FarmWagon — Contact',
-        about: 'FarmWagon — About'
-      };
-      document.title = titles[view];
+
+    function render() {
+      const seat = window.location.hash.slice(1);
+      // The product anchor belongs to the current experience, not a new route.
+      if (seat === 'inside' && !experience.hidden) return;
+      stopCountdown();
+      const story = Object.hasOwn(stories, seat) ? stories[seat] : null;
+      landing.hidden = Boolean(story);
+      experience.hidden = !story;
+      if (story) {
+        experience.dataset.seat = seat;
+        document.body.style.setProperty('--page-bg', { back: '#e5eecc', middle: '#fff3e5', front: '#f4f6f8' }[seat]);
+        for (const [id, value] of Object.entries({
+          'detail-tag': story.tag, 'detail-title': story.title, 'detail-intro': story.intro,
+          'detail-cta': story.cta, 'detail-sticker': story.sticker,
+          'inside-eyebrow': story.eyebrow, 'inside-title': story.heading,
+          'closing-title': story.closingTitle, 'closing-copy': story.closingCopy
+        })) setText(id, value);
+        document.getElementById('detail-ticker').replaceChildren(...story.ticker.map(text => {
+          const item = document.createElement('span');
+          item.textContent = text;
+          return item;
+        }));
+        document.getElementById('benefits').replaceChildren(...story.benefits.map(([title, copy], index) => {
+          const article = document.createElement('article');
+          article.className = 'benefit reveal';
+          const number = document.createElement('span');
+          number.className = 'benefit-number';
+          number.textContent = `0${index + 1}`;
+          const heading = document.createElement('h3');
+          heading.textContent = title;
+          const paragraph = document.createElement('p');
+          paragraph.textContent = copy;
+          article.append(number, heading, paragraph);
+          return article;
+        }));
+        document.title = `Farmwagon — ${story.tag.split(' / ')[1]}`;
+        revealSections();
+      } else {
+        if (observer) observer.disconnect();
+        document.body.style.removeProperty('--page-bg');
+        document.title = 'Farmwagon — Pick your seat. Find your crunch.';
+        startCountdown();
+      }
       window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-    function route() {
-      const name = decodeURIComponent(window.location.hash.replace('#', '')) || 'home';
-      showView(name);
+      document.getElementById(story ? 'detail-title' : 'landing-title').focus({ preventScroll: true });
     }
 
-    document.getElementById('flavouredPacks').addEventListener('click', event => {
-      const button = event.target.closest('[data-flavoured-pack]');
-      if (!button) return;
-      selection.flavoured.pack = Number(button.dataset.flavouredPack);
-      syncOptions();
+    document.querySelectorAll('[data-choice]').forEach(button => {
+      button.addEventListener('click', () => { window.location.hash = button.dataset.choice; });
     });
-    document.getElementById('flavourChoices').addEventListener('click', event => {
-      const button = event.target.closest('[data-flavour]');
-      if (!button) return;
-      selection.flavoured.flavour = products.flavoured.flavours[Number(button.dataset.flavour)];
-      syncOptions();
+    document.querySelectorAll('[data-home]').forEach(button => {
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        window.location.hash = '';
+      });
     });
-    document.querySelectorAll('[data-add]').forEach(button => {
-      button.addEventListener('click', () => addProduct(button.dataset.add));
+    document.querySelector('.detail-cta').addEventListener('click', event => {
+      event.preventDefault();
+      document.getElementById('inside').scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     });
-    document.getElementById('cartItems').addEventListener('click', event => {
-      const button = event.target.closest('[data-key]');
-      if (!button) return;
-      const item = cart.find(entry => entry.key === button.dataset.key);
-      if (!item) return;
-      item.quantity += Number(button.dataset.delta);
-      if (item.quantity <= 0) cart = cart.filter(entry => entry.key !== item.key);
-      saveCart();
-      renderCart();
-    });
-
-    document.getElementById('year').textContent = String(new Date().getFullYear());
-    syncOptions();
-    renderCart();
-    window.addEventListener('hashchange', route);
-    route();
+    document.querySelectorAll('.year').forEach(element => { element.textContent = new Date().getFullYear(); });
+    window.addEventListener('hashchange', render);
+    render();
   </script>
 </body>
 </html>

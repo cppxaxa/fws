@@ -1,0 +1,1 @@
+Replace main with copilot/static-website-makhana-product (classroom/bench seats). Keep backup/20261211. Restore noted product list: Flavoured Makhana only; Himalayan Pink Salt, Peri Peri, Mint; PET jars 30g ₹80, 60g ₹160, 90g ₹240; GST and shipping at checkout; no orders until FSSAI. Commit and push.
