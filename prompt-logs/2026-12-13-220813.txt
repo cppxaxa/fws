@@ -1,0 +1,13 @@
+Reach survey on the product page only.
+
+Show after ~6s on the flavoured product view. Question: How did you reach us? Options: Instagram, personal visit, ads, t-shirt. One tap answers.
+
+Mobile: thin chip row, 12s then gone. Desktop/tablet: small corner card, also 12s. Timer never pauses, including taps on the chips. A channel tap still counts as the answer.
+
+Do not dim the page, do not block gallery or Add to order, do not show on the seat picker. Overlay only — no layout change on phone, tablet, or desktop.
+
+localStorage only when answered: { id: "reach-v1", at }. Ignore and timeout write nothing. After 4 weeks delete the entry so it can show again.
+
+Clarity unique events: reach_shown, reach_ignored, reach_instagram, reach_visit, reach_ads, reach_tshirt. Channel is not stored locally.
+
+Implement without regressions to existing views.

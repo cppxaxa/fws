@@ -1453,6 +1453,52 @@
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: none; }
     }
+    .reach-survey {
+      position: fixed;
+      z-index: 90;
+      right: var(--safe-right);
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: var(--safe-left);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      border: 1px solid var(--ink);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 10px 12px;
+      animation: toast-enter .3s ease both;
+    }
+    .reach-survey-q {
+      margin: 0;
+      width: 100%;
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .reach-survey-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+    }
+    .reach-survey-chips button {
+      min-height: 36px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--accent);
+      padding: 0 12px;
+      font-size: 11px;
+      font-weight: 750;
+    }
+    @media (min-width: 720px) {
+      .reach-survey {
+        left: auto;
+        width: min(280px, calc(100% - 48px));
+        right: max(24px, env(safe-area-inset-right));
+        bottom: max(24px, env(safe-area-inset-bottom));
+      }
+    }
     @keyframes can-bob {
       0%, 100% { transform: translate(-50%, -50%) rotate(-9deg); }
       50% { transform: translate(-50%, calc(-50% - 12px)) rotate(-5deg); }
@@ -1903,6 +1949,15 @@
     </div>
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="reach-survey" id="reachSurvey" hidden role="region" aria-label="How did you reach us?">
+    <p class="reach-survey-q">How did you reach us?</p>
+    <div class="reach-survey-chips">
+      <button type="button" data-reach="instagram">Instagram</button>
+      <button type="button" data-reach="visit">Personal visit</button>
+      <button type="button" data-reach="ads">Ads</button>
+      <button type="button" data-reach="tshirt">T-shirt</button>
+    </div>
+  </div>
 
   <script>
     const seats = {
@@ -1991,6 +2046,78 @@
     let toastTimer;
     let lastFocusedElement;
     let pendingSeatScroll = false;
+    const REACH_SURVEY_ID = 'reach-v1';
+    const REACH_STORAGE_KEY = 'farmwagon-reach-v1';
+    const REACH_TTL_MS = 28 * 24 * 60 * 60 * 1000;
+    const reachSurvey = document.getElementById('reachSurvey');
+    let reachShowTimer;
+    let reachHideTimer;
+    let reachVisible = false;
+
+    function trackReach(name) {
+      try {
+        if (typeof clarity === 'function') clarity('event', name);
+      } catch (error) {}
+    }
+
+    function hasAnsweredReach() {
+      try {
+        const raw = localStorage.getItem(REACH_STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (!data || data.id !== REACH_SURVEY_ID || typeof data.at !== 'number') {
+          localStorage.removeItem(REACH_STORAGE_KEY);
+          return false;
+        }
+        if (Date.now() - data.at > REACH_TTL_MS) {
+          localStorage.removeItem(REACH_STORAGE_KEY);
+          return false;
+        }
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function hideReachSurvey() {
+      window.clearTimeout(reachHideTimer);
+      reachVisible = false;
+      reachSurvey.hidden = true;
+    }
+
+    function cancelReachSurvey() {
+      window.clearTimeout(reachShowTimer);
+      hideReachSurvey();
+    }
+
+    function showReachSurvey() {
+      if (hasAnsweredReach() || document.body.dataset.view !== 'product') return;
+      reachVisible = true;
+      reachSurvey.hidden = false;
+      trackReach('reach_shown');
+      window.clearTimeout(reachHideTimer);
+      reachHideTimer = window.setTimeout(() => {
+        if (!reachVisible) return;
+        hideReachSurvey();
+        trackReach('reach_ignored');
+      }, 12000);
+    }
+
+    function scheduleReachSurvey() {
+      window.clearTimeout(reachShowTimer);
+      hideReachSurvey();
+      if (hasAnsweredReach()) return;
+      reachShowTimer = window.setTimeout(showReachSurvey, 6000);
+    }
+
+    function answerReach(channel) {
+      if (!reachVisible) return;
+      hideReachSurvey();
+      trackReach('reach_' + channel);
+      try {
+        localStorage.setItem(REACH_STORAGE_KEY, JSON.stringify({ id: REACH_SURVEY_ID, at: Date.now() }));
+      } catch (error) {}
+    }
 
     function loadCart() {
       try {
@@ -2055,6 +2182,7 @@
       personaView.hidden = view !== 'persona';
       productView.hidden = view !== 'product';
       document.body.dataset.view = view === 'landing' ? 'start' : view;
+      if (view !== 'product') cancelReachSurvey();
     }
 
     function updateSeatControl() {
@@ -2199,6 +2327,7 @@
 
       updateSelectedPrice();
       observeReveals();
+      scheduleReachSurvey();
       requestAnimationFrame(() => document.getElementById('productTitle').focus({ preventScroll: true }));
     }
 
@@ -2468,6 +2597,11 @@
     });
     document.getElementById('productPhotoPrev').addEventListener('click', () => stepProductPhoto(-1));
     document.getElementById('productPhotoNext').addEventListener('click', () => stepProductPhoto(1));
+    document.getElementById('reachSurvey').addEventListener('click', event => {
+      const button = event.target.closest('[data-reach]');
+      if (!button) return;
+      answerReach(button.dataset.reach);
+    });
     document.getElementById('addToOrderButton').addEventListener('click', addCurrentProduct);
     document.getElementById('bagButton').addEventListener('click', openCart);
     document.getElementById('closeCartButton').addEventListener('click', closeCart);
