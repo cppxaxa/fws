@@ -1,0 +1,1 @@
+Add Microsoft Clarity (project zshxfigspy) as an async head script. No rendering block if the tag fails.
