@@ -1,0 +1,1 @@
+Add small SVGs next to the reach-survey chip labels (Instagram, personal visit, ads, t-shirt). Keep existing labels.
