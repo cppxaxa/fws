@@ -1,0 +1,1 @@
+Footer survey link next to Farm-grown / Unapologetically graphic. Bell icon with red (1). Opens the same reach dialog even if localStorage already has an answer, so the user can send the channel to Clarity again (same event names, e.g. reach_instagram). Bell vibrates once when first seen. Badge hides after an answer. Auto-prompt on the product page is unchanged.
